@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smiley DDoS Panel</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: black;
+      color: #ff0000;
+      font-family: monospace;
+    }
+    .centered {
+      text-align: center;
+      padding: 30px;
+    }
+    input, button {
+      background: #111;
+      color: red;
+      border: 1px solid red;
+      padding: 8px;
+      margin: 5px;
+      width: 250px;
+    }
+    .terminal {
+      background: #111;
+      padding: 10px;
+      border-top: 2px solid red;
+      margin-top: 20px;
+      height: 300px;
+      overflow-y: auto;
+      color: #ff0000;
+      font-size: 14px;
+    }
+    .led-red {
+      text-shadow: 0 0 5px red, 0 0 10px red;
+    }
+    .led-blue {
+      text-shadow: 0 0 5px blue, 0 0 10px blue;
+    }
+    #loading {
+      font-size: 18px;
+      display: none;
+    }
+    #panel {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<div id="login" class="centered">
+  <img src="https://files.catbox.moe/5gxwiu.jpg" width="200"><br>
+  <h2 class="led-red">SMILEY CYBER LOGIN</h2>
+  <input type="text" id="username" placeholder="Username / Gmail"><br>
+  <input type="password" id="password" placeholder="Password"><br>
+  <button onclick="startLogin()">Login</button>
+</div>
+
+<div id="loading" class="centered">
+  <h3 class="led-red">Loading...</h3>
+  <pre id="loadbar">0%</pre>
+</div>
+
+<div id="panel" class="centered">
+  <h2 class="led-red">Smiley DDoS</h2>
+  <input type="text" id="target" placeholder="Link URL"><br>
+  <input type="number" id="thread" placeholder="Threads (ex: 50)"><br>
+  <input type="number" id="duration" placeholder="Berapa Detik"><br><br>
+
+  <button onclick="startDdos(1)">🔥 Flood 1</button>
+  <button onclick="startDdos(2)">💥 Flood 2</button>
+  <button onclick="startDdos(3)">⚡ Flood 3</button>
+  <button onclick="startDdos(4)">💣 Flood 4</button>
+  <button onclick="startDdos(5)">🚀 Flood 5</button>
+
+  <div class="terminal" id="terminal"></div>
+
+  <div style="margin-top: 20px;">
+    <span class="led-red">TQTo: JunzXvoid& JaszzMekz-</span> |
+    <span class="led-blue">t.me/mkXploit</span>
+  </div>
+</div>
+
+<script src="ddos.js"></script>
+<script>
+  function startLogin() {
+    const user = document.getElementById("username").value;
+    const pass = document.getElementById("password").value;
+
+    // Daftar username dan password yang valid (multi akun)
+    const accounts = [
+      { username: "Arjun", password: "peler" },
+      { username: "Jaszz", password: "kontol" },
+      { username: "user1", password: "password1" }
+    ];
+
+    // Jika ada yang kosong
+    if (!user || !pass) {
+      alert("Isi username dan password!");
+      return;
+    }
+
+    // Cek username & password
+    const found = accounts.find(acc => acc.username === user && acc.password === pass);
+
+    if (!found) {
+      alert("Username atau password salah!");
+      return;
+     JIKA LUPA PASSWORD ATAU USERNAME SILAHKAN HUBUNGI NOMOR INI :6281326520358
+    }
+
+    // Kalau benar, tampilkan loading lalu panel
+    document.getElementById("login").style.display = "none";
+    document.getElementById("loading").style.display = "block";
+    let percent = 0;
+    const interval = setInterval(() => {
+      percent += 10;
+      document.getElementById("loadbar").innerText = percent + "% ///////";
+      if (percent >= 100) {
+        clearInterval(interval);
+        document.getElementById("loading").style.display = "none";
+        document.getElementById("panel").style.display = "block";
+      }
+    }, 200);
+  }
+</script>
+</body>
+</html>
